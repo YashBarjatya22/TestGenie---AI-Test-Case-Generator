@@ -1,0 +1,58 @@
+{
+  "requirement": "Implement checkout flow with cart validation, coupon support, payment gateway retries, and order confirmation.",
+  "includeUnitTests": true,
+  "functionalTestCases": [
+    {
+      "id": "F-001",
+      "description": "Verify successful checkout with valid cart and payment",
+      "steps": [
+        "Add in-stock products to cart",
+        "Proceed to checkout",
+        "Enter valid address and payment details",
+        "Submit order"
+      ],
+      "expectedResult": "Order is created, payment succeeds, and confirmation is shown."
+    }
+  ],
+  "edgeTestCases": [
+    {
+      "id": "E-001",
+      "description": "Validate max coupon length",
+      "steps": [
+        "Enter coupon at maximum allowed length",
+        "Apply coupon"
+      ],
+      "expectedResult": "Coupon validation works and UI remains responsive."
+    }
+  ],
+  "negativeTestCases": [
+    {
+      "id": "N-001",
+      "description": "Reject expired card payment",
+      "steps": [
+        "Use an expired card",
+        "Attempt payment"
+      ],
+      "expectedResult": "Payment is rejected with actionable error message."
+    }
+  ],
+  "possibleBugs": [
+    {
+      "title": "Coupon race condition",
+      "reasoning": "Concurrent cart updates can invalidate coupon totals before final payment request.",
+      "severity": "High"
+    }
+  ],
+  "unitTests": [
+    {
+      "id": "U-001",
+      "description": "Checkout service computes total with coupon",
+      "steps": [
+        "Mock cart repository",
+        "Apply percentage coupon",
+        "Assert final total"
+      ],
+      "expectedResult": "Service returns expected discounted total."
+    }
+  ]
+}
